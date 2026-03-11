@@ -15,10 +15,26 @@ namespace MySocialMediaApp
         }
 
         protected void BtnRegisister_Click(object sender, EventArgs e)
+    
         {
+            if (Page.IsValid)
+            {
+                // Save credentials in Session
+                Session["UserName"] = TxtUserName.Text;
+                Session["Password"] = TxtPassword.Text;
+
+                Response.Write("Registration successful!");
+                Response.Redirect("Login.aspx");
+            }
+            else
+            {
+                Response.Write("Please correct the errors before registering.");
+            }
+
+            /*
             Response.Write("Regisater Successfull");
             // Trigger validation
-            /*
+            
             Page.Validate();
 
             if (Page.IsValid)
@@ -32,20 +48,8 @@ namespace MySocialMediaApp
                 // At least one validator failed
                 Response.Write("Please correct the errors before registering.");
             }
-            */
-            if (!string.IsNullOrEmpty(TxtUserName.Text) && !string.IsNullOrEmpty(TxtPassword.Text))
-            {
-                // Save credentials in Session
-                Session["UserName"] = TxtUserName.Text;
-                Session["Password"] = TxtPassword.Text;
-
-                Response.Write("Registration successful!");
-                Response.Redirect("Login.aspx");
-            }
-            else
-            {
-                Response.Write("Please correct the errors before registering.");
-            }
+            
+          */
         }
 
         protected void valPwd_ServerValidate(object source, ServerValidateEventArgs args)

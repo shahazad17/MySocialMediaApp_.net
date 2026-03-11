@@ -107,7 +107,8 @@ Birth"></asp:Label>
     ErrorMessage="Captcha is required." ForeColor="Red" />
                 <asp:CustomValidator ID="valCaptcha" runat="server"
                     ControlToValidate="TxtCaptcha" ErrorMessage="Invalid Captcha" ForeColor="Red" OnServerValidate="valCaptcha_ServerValidate">*</asp:CustomValidator>
-                <asp:Label ID="LblCaptchaResult" runat="server" ForeColor="Red">.</asp:Label>
+                <asp:Label ID="LblCaptchaResult" runat="server" ForeColor="Blue">*</asp:Label>
+              
                 <br />
                 <asp:Button ID="BtnRegisister" runat="server" Text="Register"
                     OnClick="BtnRegisister_Click" />
